@@ -6,7 +6,8 @@ Guidance for Claude Code in this repository. Deep references live under `.claude
 
 `msstc4php/vo-crypto-doctrine`: Doctrine ORM and MongoDB ODM types for `msstc4php/vo-crypto`. Built on the abstract
 types of `msstc4php/vo-base-doctrine`. PHP >= 8.4. No Symfony dependency; `Orm` and `Odm` never see each other
-(`deptrac.yaml`). Namespace `MSSTC4PHP\ValueObject\Crypto\Doctrine\`. 10 types per branch, one per value object; 0.1.0 is not tagged yet.
+(`deptrac.yaml`). Namespace `MSSTC4PHP\ValueObject\Crypto\Doctrine\`. 10 types per branch, one per value
+object; 0.1.0 is not tagged yet.
 
 ## Common commands
 

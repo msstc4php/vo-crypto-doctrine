@@ -23,8 +23,10 @@ Bare Doctrine: call `Orm\TypeRegistrar::registerAll()` (or `Odm\TypeRegistrar::r
 Symfony: map `TypeRegistrar::types()` under `doctrine.dbal.types` (ORM) or the top-level `doctrine_mongodb.types` (ODM).
 
 ```php
+use MSSTC4PHP\ValueObject\Crypto\Evm\Address as EvmAddress;
+
 #[ORM\Column(type: 'crypto_evm_address')]
-private Address $wallet;
+private EvmAddress $wallet;
 ```
 
 ## Type names and lengths
@@ -44,16 +46,16 @@ echoing the value.
 
 | Type name | Value object | Column length | Length derived from |
 |---|---|---|---|
-| `crypto_bitcoin_address` | `Bitcoin\Address` | 76 | `Address::MAX_LENGTH`, the longest regtest bech32m |
-| `crypto_litecoin_address` | `Litecoin\Address` | 76 | `Address::MAX_LENGTH`, the longest regtest bech32m |
+| `crypto_bitcoin_address` | `Bitcoin\Address` | 76 | `Bitcoin\Address::MAX_LENGTH`, the longest regtest bech32m |
+| `crypto_litecoin_address` | `Litecoin\Address` | 76 | `Litecoin\Address::MAX_LENGTH`, the longest regtest bech32m |
 | `crypto_bitcoin_cash_cash_address` | `BitcoinCash\CashAddress` | 124 | `CashAddress::MAX_LENGTH`, prefix, `:` and a 64-byte hash payload |
-| `crypto_evm_address` | `Evm\Address` | 42 | `Address::MAX_LENGTH`, `0x` and 40 hex digits |
-| `crypto_tron_address` | `Tron\Address` | 34 | `Address::MAX_LENGTH`, base58check of 21 bytes |
-| `crypto_solana_address` | `Solana\Address` | 44 | `Address::MAX_LENGTH`, base58 of 32 bytes |
+| `crypto_evm_address` | `Evm\Address` | 42 | `Evm\Address::MAX_LENGTH`, `0x` and 40 hex digits |
+| `crypto_tron_address` | `Tron\Address` | 34 | `Tron\Address::MAX_LENGTH`, base58check of 21 bytes |
+| `crypto_solana_address` | `Solana\Address` | 44 | `Solana\Address::MAX_LENGTH`, base58 of 32 bytes |
 | `crypto_xrp_classic_address` | `Xrp\ClassicAddress` | 34 | `ClassicAddress::MAX_LENGTH` |
 | `crypto_xrp_x_address` | `Xrp\XAddress` | 47 | `XAddress::MAX_LENGTH` |
 | `crypto_xrp_destination_tag` | `Xrp\DestinationTag` | 10 | `DestinationTag::MAX_LENGTH`, 0 to 4294967295 |
-| `crypto_ton_address` | `Ton\Address` | 76 | `Address::MAX_LENGTH`, the raw form with a 32-bit negative workchain |
+| `crypto_ton_address` | `Ton\Address` | 76 | `Ton\Address::MAX_LENGTH`, the raw form with a 32-bit negative workchain |
 
 ## Backward compatibility
 
