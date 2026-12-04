@@ -7,15 +7,27 @@ namespace MSSTC4PHP\ValueObject\Crypto\Doctrine\Orm;
 use Doctrine\DBAL\Types\Type;
 
 /**
- * Registers every crypto value-object type. Call once at bootstrap for bare Doctrine. Registration is idempotent, so
- * it is safe in long-running workers.
+ * Registers every crypto value-object type. Call once at bootstrap for bare Doctrine; under Symfony map
+ * {@see types()} under `doctrine.dbal.types` instead. Registration is idempotent, so it is safe in long-running
+ * workers.
  */
 final class TypeRegistrar
 {
     /**
      * @var array<non-empty-string, class-string<Type>>
      */
-    private const array TYPES = [];
+    private const array TYPES = [
+        BitcoinAddressType::NAME => BitcoinAddressType::class,
+        LitecoinAddressType::NAME => LitecoinAddressType::class,
+        BitcoinCashCashAddressType::NAME => BitcoinCashCashAddressType::class,
+        EvmAddressType::NAME => EvmAddressType::class,
+        TronAddressType::NAME => TronAddressType::class,
+        SolanaAddressType::NAME => SolanaAddressType::class,
+        XrpClassicAddressType::NAME => XrpClassicAddressType::class,
+        XrpXAddressType::NAME => XrpXAddressType::class,
+        XrpDestinationTagType::NAME => XrpDestinationTagType::class,
+        TonAddressType::NAME => TonAddressType::class,
+    ];
 
     public static function registerAll(): void
     {

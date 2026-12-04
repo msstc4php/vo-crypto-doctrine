@@ -24,14 +24,14 @@ final class TypeRegistrarTest extends TestCase
             self::assertInstanceOf($class, Type::getType($name));
         }
 
-        self::assertCount(0, TypeRegistrar::types());
+        self::assertCount(10, TypeRegistrar::types());
         self::assertCount(0, \array_diff_key(TypeRegistrar::types(), Type::getTypesMap()));
     }
 
     public function testNamesFollowThePrefixConvention(): void
     {
         foreach (\array_keys(TypeRegistrar::types()) as $name) {
-            self::assertMatchesRegularExpression('/^[a-z][a-z0-9_]*$/', $name);
+            self::assertMatchesRegularExpression('/^crypto_[a-z0-9]+(?:_[a-z0-9]+)*$/', $name);
         }
 
         self::assertContainsOnlyString(\array_keys(TypeRegistrar::types()));
