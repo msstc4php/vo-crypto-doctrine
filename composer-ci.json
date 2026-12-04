@@ -72,5 +72,8 @@
         "doctrine/dbal": "To persist the crypto address value objects as Doctrine ORM column types.",
         "doctrine/orm": "To map the crypto address value objects with Doctrine ORM.",
         "doctrine/mongodb-odm": "To persist the crypto address value objects with Doctrine MongoDB ODM."
+    },
+    "conflict": {
+        "phpstan/phpstan": ">=2.4"
     }
 }
